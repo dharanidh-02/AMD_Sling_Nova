@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Device {
+  id              String     @id @default(uuid())
+  name            String
+  category        String
+  installDate     DateTime   @default(now())
+  usageHours      Float      @default(0)
+  healthScore     Float      @default(100.0)
+  failureRisk     Float      @default(0.0)
+  rul             Float      @default(0.0)
+  powerLogs       PowerLog[]
+  components      Component[]
+}
+
+model PowerLog {
+  id          String   @id @default(uuid())
+  deviceId    String
+  device      Device   @relation(fields: [deviceId], references: [id])
+  voltage     Float
+  load        Float
+  timestamp   DateTime @default(now())
+  anomalyFlag Boolean  @default(false)
+}
+
+model Component {
+  id                String   @id @default(uuid())
+  deviceId          String
+  device            Device   @relation(fields: [deviceId], references: [id])
+  type              String   // Battery, Capacitor, Motor, Fan, Screen, PCB
+  healthScore       Float
+  reusable          Boolean  @default(true)
+  compatibilityTags String[]
+  status            String   @default("Pending")
+}
+
+model ImpactMetrics {
+  id            String   @id @default(uuid())
+  timestamp     DateTime @default(now())
+  eWasteSaved   Float    @default(0)
+  co2Reduced    Float    @default(0)
+  moneySaved    Float    @default(0)
+  treesPlanted  Int      @default(0)
+}

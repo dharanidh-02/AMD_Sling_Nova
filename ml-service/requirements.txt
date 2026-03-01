@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+xgboost
+joblib
+numpy
+pandas
+scikit-learn
+python-multipart
+ultralytics
+opencv-python-headless
+matplotlib
+shap
