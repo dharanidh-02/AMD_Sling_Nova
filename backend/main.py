@@ -135,7 +135,7 @@ def scan_component():
             {"type": "Battery", "confidence": 0.98, "status": "Good", "box": [10, 10, 40, 40]},
             {"type": "PCB Board", "confidence": 0.92, "status": "Fair", "box": [50, 20, 30, 50]}
         ],
-        "reusability": 85,
+        "reusability": random.randint(80, 95),
         "category": "Electronic Hardware (Fallback)"
     })
 
