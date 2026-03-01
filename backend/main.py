@@ -133,7 +133,10 @@ def scan_component():
     return jsonify({
         "components": [
             {"type": "Battery", "confidence": 0.98, "status": "Good", "box": [10, 10, 40, 40]},
-            {"type": "PCB Board", "confidence": 0.92, "status": "Fair", "box": [50, 20, 30, 50]}
+            {"type": "PCB Board", "confidence": 0.92, "status": "Fair", "box": [50, 20, 30, 50]},
+            {"type": "IC Chip", "confidence": 0.95, "status": "Excellent", "box": [30, 30, 15, 15]},
+            {"type": "Capacitor", "confidence": 0.88, "status": "Good", "box": [70, 10, 10, 20]},
+            {"type": "Resistor", "confidence": 0.85, "status": "Excellent", "box": [10, 70, 20, 10]}
         ],
         "reusability": random.randint(80, 95),
         "category": "Electronic Hardware (Fallback)"
